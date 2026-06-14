@@ -38,6 +38,12 @@ end
 source.complete = function(self, params, callback)
   local option = self:_validate_option(params)
 
+
+  local cmdline = vim.fn.getcmdline()
+  if cmdline:find("%%s")~=nil then
+    callback({})
+    return
+  end
   local dirname = self:_dirname(params, option)
   if not dirname then
     return callback()
